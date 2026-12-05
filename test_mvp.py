@@ -306,17 +306,24 @@ class RouterMVPTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 EntitlementGuard(db_path=db_path, x402_recipient="0xinvalid")
 
-            # Verify default owner EOA and dual-chain X Layer (primary) + Base (fallback) accepts
-            old_env = os.environ.pop("MCR_X402_RECIPIENT", None)
+            # Verify default owner EOA, default Payhip URL, and dual-chain X Layer (primary) + Base (fallback) accepts
+            old_env_recipient = os.environ.pop("MCR_X402_RECIPIENT", None)
+            old_env_payhip = os.environ.pop("MCR_PAYHIP_CHECKOUT_URL", None)
             try:
                 default_guard = EntitlementGuard(db_path=db_path, free_daily_limit=0)
                 default_res = default_guard.check_and_consume()
             finally:
-                if old_env is not None:
-                    os.environ["MCR_X402_RECIPIENT"] = old_env
+                if old_env_recipient is not None:
+                    os.environ["MCR_X402_RECIPIENT"] = old_env_recipient
+                if old_env_payhip is not None:
+                    os.environ["MCR_PAYHIP_CHECKOUT_URL"] = old_env_payhip
 
             self.assertFalse(default_res["allowed"])
             self.assertEqual(default_res["http_status"], 402)
+            self.assertEqual(
+                default_res["upgrade_options"]["payhip_checkout_url"],
+                "https://payhip.com/b/AgDFy",
+            )
             self.assertEqual(default_res["x402"]["payTo"], OWNER_DEFAULT_X402_RECIPIENT)
             self.assertEqual(default_res["x402"]["recipient"], OWNER_DEFAULT_X402_RECIPIENT)
             self.assertTrue(default_res["x402"]["recipient_configured"])

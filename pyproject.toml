@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-cost-router-mcp"
+version = "0.2.0"
+description = "Zero-dependency MCP server for OpenRouter cost-optimal LLM routing, OpenAI-compatible gateway health probes, and Payhip/x402 licensing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "talkingape"}
+]
+keywords = ["mcp", "mcp-server", "openrouter", "litellm", "x402", "llm-router"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13"
+]
+dependencies = []
+
+[project.scripts]
+llm-cost-router-mcp = "mcp_server:main"
+mcr-generate-keys = "generate_payhip_keys:main"
+
+[project.urls]
+Homepage = "https://payhip.com/b/AgDFy"
+Repository = "https://github.com/talkingape/llm-cost-router-mcp"
+"Starter Kit" = "https://payhip.com/b/TaM7u"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "router_core", "generate_payhip_keys"]

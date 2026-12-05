@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.talkingape/llm-cost-router-mcp",
+  "title": "LLM Cost-Router & AI Gateway Pulse MCP",
+  "description": "Zero-dependency MCP server (JSON-RPC 2.0 over stdio) for scanning $0 high-context OpenRouter models, computing cost-optimal LLM routes, and probing sub2api, new-api, and LiteLLM /v1/models latency with Payhip and dual-chain x402 USDC licensing.",
+  "version": "0.2.0",
+  "websiteUrl": "https://payhip.com/b/AgDFy",
+  "repository": {
+    "url": "https://github.com/talkingape/llm-cost-router-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "llm-cost-router-mcp",
+      "version": "0.2.0",
+      "runtimeHint": "python3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "capabilities": {
+    "tools": [
+      {
+        "name": "list_free_high_context_models",
+        "description": "Scan live OpenRouter pricing to list $0/token text-output models meeting a minimum context window."
+      },
+      {
+        "name": "recommend_cost_optimal_route",
+        "description": "Compare flagship baseline spend against cheaper/free high-context alternatives and output savings per 1k calls plus fallback chain."
+      },
+      {
+        "name": "probe_openai_gateway",
+        "description": "Perform a read-only /v1/models health, latency, and model inventory probe on sub2api, new-api, or LiteLLM."
+      },
+      {
+        "name": "get_savings_and_entitlement",
+        "description": "Return current free/pro tier status, daily quota usage, and cumulative estimated USD savings recorded in SQLite."
+      }
+    ]
+  }
+}

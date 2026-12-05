@@ -24,7 +24,7 @@ DEFAULT_CACHE_PATH = Path(__file__).resolve().parent / ".cache" / "openrouter_mo
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / ".cache" / "entitlements.db"
 DEFAULT_SIGNING_SECRET = os.environ.get("MCR_LICENSE_SECRET", "miner-dev-demo-secret-v1")
 DEFAULT_PAYHIP_CHECKOUT_URL = os.environ.get(
-    "MCR_PAYHIP_CHECKOUT_URL", "https://github.com/talkingape/llm-cost-router-mcp"
+    "MCR_PAYHIP_CHECKOUT_URL", "https://payhip.com/b/AgDFy"
 )
 DEFAULT_PAYHIP_PRODUCT_SECRET = os.environ.get("MCR_PAYHIP_PRODUCT_SECRET", "")
 DEFAULT_PAYHIP_VERIFY_URL = os.environ.get(
