@@ -1,0 +1,7 @@
+.cache/
+__pycache__/
+*.py[cod]
+*.db
+.env*
+.secrets/
+.DS_Store
