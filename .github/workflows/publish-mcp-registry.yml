@@ -1,0 +1,57 @@
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.21
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/${archive}"
+          curl --fail --location --silent --show-error --output "${archive}" "${url}"
+          tar xzf "${archive}" mcp-publisher
+          chmod +x mcp-publisher
+          rm -f "${archive}"
+          ./mcp-publisher --version || true
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate
+
+      - name: Authenticate via GitHub OIDC and Publish
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+
+      - name: Verify server in Official MCP Registry API
+        run: |
+          python3 - <<'PY'
+          import json, sys, time, urllib.request
+          url = "https://registry.modelcontextprotocol.io/v0.1/servers?search=llm-cost-router-mcp"
+          for attempt in range(1, 7):
+              with urllib.request.urlopen(url, timeout=15) as resp:
+                  body = resp.read().decode("utf-8")
+              data = json.loads(body)
+              names = [s.get("server", {}).get("name") for s in data.get("servers", [])]
+              if "io.github.talkingape/llm-cost-router-mcp" in names:
+                  print("Verified in MCP Registry:", body)
+                  sys.exit(0)
+              time.sleep(5)
+          print("Server not found after retries. Last response:", body, file=sys.stderr)
+          sys.exit(1)
+          PY
