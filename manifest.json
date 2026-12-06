@@ -1,0 +1,78 @@
+{
+  "manifest_version": "0.3",
+  "name": "llm-cost-router-mcp",
+  "display_name": "LLM Cost-Router & AI Gateway Pulse MCP",
+  "version": "0.2.0",
+  "description": "OpenRouter cost-optimal router, $0 free-tier scanner, and OpenAI gateway probe MCP server.",
+  "author": {
+    "name": "talkingape",
+    "url": "https://github.com/talkingape"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/talkingape/llm-cost-router-mcp.git"
+  },
+  "homepage": "https://payhip.com/b/AgDFy",
+  "support": "https://github.com/talkingape/llm-cost-router-mcp/issues",
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "mcp_server.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": [
+        "${__dirname}/mcp_server.py"
+      ],
+      "env": {
+        "MCR_LICENSE_KEY": "${user_config.license_key}",
+        "MCR_PAYHIP_CHECKOUT_URL": "https://payhip.com/b/AgDFy",
+        "MCR_X402_RECIPIENT": "${user_config.x402_recipient}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list_free_high_context_models",
+      "description": "Scan live OpenRouter pricing to list $0/token text-output models meeting a minimum context window."
+    },
+    {
+      "name": "recommend_cost_optimal_route",
+      "description": "Compare flagship baseline spend against cheaper/free high-context alternatives and output savings per 1k calls."
+    },
+    {
+      "name": "probe_openai_gateway",
+      "description": "Perform a read-only /v1/models health, latency, and model inventory probe on sub2api, new-api, or LiteLLM."
+    },
+    {
+      "name": "get_savings_and_entitlement",
+      "description": "Return current free/pro tier status, daily quota usage, and cumulative estimated USD savings."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "user_config": {
+    "license_key": {
+      "type": "string",
+      "title": "Pro License Key",
+      "description": "Optional MCR1 or Payhip license key for unlimited daily routing.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "x402_recipient": {
+      "type": "string",
+      "title": "x402 USDC Recipient Address",
+      "description": "Self-custody EVM wallet address for X Layer / Base USDC x402 challenges.",
+      "required": false,
+      "default": "0x13523bEBaf8d054beB8470911F5A6d5275E7E60a"
+    }
+  }
+}
